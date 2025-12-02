@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Matter from 'matter-js';
+import PlanckMomentumSimulation from './PlanckMomentumSimulation.jsx';
+import FallingBallMatter from './FallingBallMatter.jsx';
+import FallingBallPlanck from './FallingBallPlanck.jsx';
 console.log('starting...')
 
 // Tab 1: Momentum Conservation Simulation (zero gravity, no friction)
@@ -1156,7 +1159,19 @@ export default function App() {
           onClick={() => setActiveTab('momentum')}
           style={tabStyle('momentum')}
         >
-          Momentum Conservation
+          Momentum (Matter.js)
+        </button>
+        <button
+          onClick={() => setActiveTab('momentumPlanck')}
+          style={tabStyle('momentumPlanck')}
+        >
+          Momentum (Planck.js)
+        </button>
+        <button
+          onClick={() => setActiveTab('comparison')}
+          style={tabStyle('comparison')}
+        >
+          Comparison
         </button>
         <button
           onClick={() => setActiveTab('friction')}
@@ -1170,12 +1185,39 @@ export default function App() {
         >
           Applied Forces
         </button>
+        <button
+          onClick={() => setActiveTab('fallingMatter')}
+          style={tabStyle('fallingMatter')}
+        >
+          Falling Ball (Matter.js)
+        </button>
+        <button
+          onClick={() => setActiveTab('fallingPlanck')}
+          style={tabStyle('fallingPlanck')}
+        >
+          Falling Ball (Planck.js)
+        </button>
       </div>
 
       <div>
         {activeTab === 'momentum' && <MomentumSimulation />}
+        {activeTab === 'momentumPlanck' && <PlanckMomentumSimulation />}
+        {activeTab === 'comparison' && (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', padding: '20px' }}>
+            <div>
+              <h3 style={{ textAlign: 'center', color: '#333', marginTop: 0 }}>Matter.js</h3>
+              <MomentumSimulation />
+            </div>
+            <div>
+              <h3 style={{ textAlign: 'center', color: '#333', marginTop: 0 }}>Planck.js</h3>
+              <PlanckMomentumSimulation />
+            </div>
+          </div>
+        )}
         {activeTab === 'friction' && <FrictionSimulation />}
         {activeTab === 'forces' && <AppliedForceSimulation />}
+        {activeTab === 'fallingMatter' && <FallingBallMatter />}
+        {activeTab === 'fallingPlanck' && <FallingBallPlanck />}
       </div>
     </div>
   );
